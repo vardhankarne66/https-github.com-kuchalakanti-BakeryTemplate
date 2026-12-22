@@ -1,19 +1,32 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
+
+# ABC Bakery - CI Pipeline
+# Source: GitHub BakeryTemplate
 
 trigger:
-- master
+  - master
 
 pool:
-  vmImage: ubuntu-latest
+  vmImage: 'ubuntu-latest'
 
 steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+  # 1. Checkout source code
+  - checkout: self
+    displayName: 'Checkout Bakery source code'
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+  # 2. Package the existing website
+  - task: ArchiveFiles@2
+    displayName: 'Package Bakery website'
+    inputs:
+      rootFolderOrFile: '$(Build.SourcesDirectory)'
+      includeRootFolder: false
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/BakeryWebsite.zip'
+      replaceExistingArchive: true
+
+  # 3. Publish package as pipeline artifact
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Bakery website artifact'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+      ArtifactName: 'BakeryWebsite'
+      publishLocation: 'Container'
