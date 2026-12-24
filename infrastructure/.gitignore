@@ -1,0 +1,5 @@
+set-terraform-env.ps1
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfplan
