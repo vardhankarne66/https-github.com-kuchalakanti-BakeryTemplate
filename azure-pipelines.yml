@@ -52,6 +52,7 @@ steps:
       targetType: 'inline'
       workingDirectory: '$(Build.SourcesDirectory)/infrastructure'
       script: |
+        set -e
         terraform version
         terraform fmt -check -recursive
         terraform init -backend=false
