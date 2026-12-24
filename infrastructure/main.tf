@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 terraform {
   required_version = ">= 1.5.0"
 
@@ -15,12 +14,9 @@ terraform {
   }
 }
 
-=======
->>>>>>> c3e45e20b060a5f2b1adcf0945fae9d1f28a69bc
 provider "azurerm" {
   features {}
 }
-<<<<<<< HEAD
 
 resource "azurerm_resource_group" "bakery" {
   name     = var.resource_group_name
@@ -28,6 +24,3 @@ resource "azurerm_resource_group" "bakery" {
 
   tags = var.tags
 }
-
-=======
->>>>>>> c3e45e20b060a5f2b1adcf0945fae9d1f28a69bc

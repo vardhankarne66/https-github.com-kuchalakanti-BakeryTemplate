@@ -19,9 +19,6 @@ output "key_vault_name" {
   value = azurerm_key_vault.bakery.name
 }
 
-output "aks_cluster_name" {
-  value = azurerm_kubernetes_cluster.bakery.name
-}
 
 output "log_analytics_workspace_name" {
   value = azurerm_log_analytics_workspace.bakery.name

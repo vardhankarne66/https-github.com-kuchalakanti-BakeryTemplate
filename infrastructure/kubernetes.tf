@@ -1,19 +1,2 @@
-cat > kubernetes.tf <<'EOF'
-resource "kubernetes_namespace" "development" {
-  metadata {
-    name = "development"
-  }
-}
-
-resource "kubernetes_namespace" "staging" {
-  metadata {
-    name = "staging"
-  }
-}
-
-resource "kubernetes_namespace" "production" {
-  metadata {
-    name = "production"
-  }
-}
-EOF
+# Kubernetes resources are temporarily disabled.
+# Enable them after connecting to a running AKS cluster.

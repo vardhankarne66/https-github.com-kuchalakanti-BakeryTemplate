@@ -4,10 +4,10 @@ location            = "North Europe"
 environment         = "development"
 project_name        = "bakery"
 
-vnet_address_space       = ["10.0.0.0/16"]
+vnet_address_space        = ["10.0.0.0/16"]
 aks_subnet_address_prefix = ["10.0.1.0/24"]
 
-node_count  = 1
+node_count   = 1
 node_vm_size = "Standard_B2s"
 
 acr_sku = "Basic"

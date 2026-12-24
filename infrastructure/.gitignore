@@ -2,4 +2,7 @@ set-terraform-env.ps1
 *.tfstate
 *.tfstate.*
 .terraform/
-*.tfplan
+*.tfplancrash.log
+crash.*.log
+*.tfstate.backup
+*.backup
